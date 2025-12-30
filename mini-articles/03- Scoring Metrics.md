@@ -16,7 +16,7 @@ Regression models predict **continuous values**. Common metrics include:
 | **Mean Squared Error (MSE)** | Average squared difference between predicted and actual values | $ \text{MSE} = \frac{1}{n}\sum_{i=1}^n (y_i - \hat{y}_i)^2 $ | Penalizes larger errors more; useful when large errors are costly |
 | **Root Mean Squared Error (RMSE)** | Square root of MSE | $ \text{RMSE} = \sqrt{\text{MSE}} $ | Interpretable in same units as target; similar use as MSE |
 | **R-squared (R²)** | Proportion of variance explained by the model | $ R^2 = 1 - \frac{\sum_i (y_i - \hat{y}_i)^2}{\sum_i (y_i - \bar{y})^2} $ | Good for understanding model fit; sensitive to outliers |
-| **Adjusted R²** | Adjusted for number of predictors | — | Use when comparing models with different number of features |
+| **Adjusted R²** | Adjusted for number of predictors | $1 - (1 - R^2)\frac{n - 1}{n - p - 1}$ <br> $n = \text{observations}$  <br> $p = \text{features}$ | Use when comparing models with different number of features |
 
 ### 🔹 How to select for regression
 - Use **MAE** when you care about average error magnitude.  
@@ -48,13 +48,6 @@ Metrics derived from confusion matrix:
 | **ROC-AUC** | Area under ROC curve | Evaluate classifier’s ability to separate classes; insensitive to class imbalance |
 | **Log Loss** | $ -\frac{1}{n} \sum_i y_i \log(\hat{p}_i) + (1-y_i) \log(1-\hat{p}_i) $ | Probabilistic prediction evaluation; penalizes wrong confident predictions |
 
-### 🔹 How to select for classification
-- **Balanced dataset:** Accuracy is usually enough.  
-- **Imbalanced dataset:** Focus on **Precision, Recall, F1-score**, and **ROC-AUC**.  
-- **High FP cost** (e.g., spam filter): prioritize **Precision**.  
-- **High FN cost** (e.g., disease detection): prioritize **Recall**.  
-- **Probabilistic outputs / ranking:** use **Log Loss** or **ROC-AUC**.
-
 ---
 
 ## 3️⃣ General Guidelines
@@ -73,7 +66,6 @@ Metrics derived from confusion matrix:
 |----------|-----------|--------------------------|------------------|
 | Predict house prices | Regression | Outliers in prices; need robust evaluation | **MAE** if outliers are present; **RMSE** if large errors are costly |
 | Credit card fraud detection | Classification (imbalanced) | Fraud cases rare; high cost for false negatives | **Recall** (catch most frauds) or **F1-score**; **ROC-AUC** for overall model ranking |
-| Sentiment analysis on reviews | Classification (text) | Balanced dataset, multiple classes possible | **Accuracy** or **F1-score** if class imbalance exists |
 | Predict customer churn | Classification | Imbalanced dataset; business cost for missed churn | **F1-score** or **ROC-AUC** |
 | Forecast product demand | Regression | Need to minimize large prediction errors | **RMSE** |
 | Image classification (cats vs dogs) | Classification | Large dataset; high accuracy required | **Accuracy**, optionally **ROC-AUC** if probabilistic outputs |
@@ -95,3 +87,4 @@ Metrics derived from confusion matrix:
 | Classification, high FP cost | Precision |
 | Classification, high FN cost | Recall |
 | Probabilistic predictions | Log Loss |
+
