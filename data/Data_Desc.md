@@ -8,17 +8,7 @@ https://www.kaggle.com/datasets/iabhishekofficial/mobile-price-classification
 ## 🧠 Overview
 
 The **Mobile Price Classification** dataset is designed for **multi-class machine learning classification**.  
-The goal is to predict the **price range category** of a mobile phone based on its hardware specifications and features. :contentReference[oaicite:0]{index=0}
-
----
-
-## 📦 Dataset Structure
-
-- The dataset is typically provided in **two files**:
-  - `train.csv` — includes both features and the target **price_range** label
-  - `test.csv` — same features but without the target label (used for evaluation) :contentReference[oaicite:1]{index=1}
-
-- The **train data** contains **about 2000 samples** with 21 columns, while the **test data** has 1000 rows. :contentReference[oaicite:2]{index=2}
+The goal is to predict the **price range category** of a mobile phone based on its hardware specifications and features. 
 
 ---
 
